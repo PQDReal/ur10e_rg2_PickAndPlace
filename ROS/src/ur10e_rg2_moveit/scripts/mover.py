@@ -40,6 +40,8 @@ def plan_trajectory(move_group, destination_pose, start_joint_angles):
     moveit_robot_state = RobotState()
     moveit_robot_state.joint_state = current_joint_state
     move_group.set_start_state(moveit_robot_state)
+    
+    move_group.set_planning_time(20)
 
     move_group.set_pose_target(destination_pose)
     plan = move_group.plan()
@@ -72,11 +74,12 @@ def plan_pick_and_place(req):
 
     group_name = "arm"
     move_group = moveit_commander.MoveGroupCommander(group_name)
+    # Default planning time for Moveit is 5s
     # If no planning pipeline id is set, the default is OMPL
     # If no planner id is set, the default is RRTConnect: Fast and efficient for finding a feasible path.
 
     # Move to RRT*: Finds optimal paths while ensuring feasibility. Slower compared to RRTConnect but ensures better solutions.
-    # move_group.set_planner_id("RRTstar")
+    # move_group.set_planner_id("ABITstar")
 
     # Move to AnytimePathShortening (for RRTConnect and RRTstart): Combines path shortcuts and hybridization for smooth trajectories.
     # move_group.set_planner_id("AnytimePathShortening")

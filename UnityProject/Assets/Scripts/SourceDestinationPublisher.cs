@@ -1,5 +1,6 @@
 using System;
 using RosMessageTypes.Geometry;
+using RosMessageTypes.Moveit;
 using RosMessageTypes.Ur10eRg2Moveit;
 using Unity.Robotics.ROSTCPConnector;
 using Unity.Robotics.ROSTCPConnector.ROSGeometry;
